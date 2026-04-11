@@ -6,7 +6,7 @@ This repo documents my home lab. The hardware, the network, the services, and th
 
 ## Hardware
 
-| Device | Role | Specs |
+| Device | Role | Hardware |
 |--------|------|-------|
 | Old Gaming PC 1 | Hypervisor (Proxmox) | Ryzen 9 5900x, Intel Arc Pro B50, 32GB RAM |
 | Desktop | Daily driver / AI inference | Ryzen 7 7800x3D, RTX 3080 Ti, 32GB RAM |
@@ -26,8 +26,8 @@ OPNsense handles routing and firewall. MikroTik handles switching with the 2 10G
 | VLAN | Subnet | Purpose |
 |------|--------|---------|
 | Trusted | `10.10.20.0/24` | Personal devices. (Desktops, laptops, phones) |
-| IoT | `10.10.40.0/24` | Smart home devices, cameras |
 | Servers | `10.10.30.0/24` | Proxmox VMs, NAS |
+| IoT | `10.10.40.0/24` | Smart home devices, cameras |
 | Guest | `10.10.50.0/24` | Guest Wi-Fi |
 
 Inter-VLAN traffic is locked down by default. IoT devices can't talk to trusted clients. Servers are accessible from trusted but not from IoT or guest. The usual stuff.
@@ -38,7 +38,7 @@ Unbound on OPNsense with DNS-based ad blocking. No Pi-hole this time. It works w
 
 ### VPN
 
-ProtonVPN for outbound privacy on select devices. Worth noting: ProtonVPN's "Allow LAN connections" did seem to work for me. That is explained more further down.
+ProtonVPN for outbound privacy on select devices. Worth noting: ProtonVPN's "Allow LAN connections" setting did not work for me. That is explained more further down.
 
 ---
 
