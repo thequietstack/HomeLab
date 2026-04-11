@@ -1,4 +1,4 @@
-# homelab
+# HomeLab
 
 Privacy-first, local-first, self-hosted infrastructure. No cloud dependencies where I can avoid them, no phoning home, no subscriptions for things I can run myself.
 
