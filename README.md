@@ -224,7 +224,7 @@ homelab/
 - [ ] Monitoring / observability stack (Grafana + Prometheus, probably)
 - [ ] Automated Proxmox VM backups to TrueNAS
 - [ ] HA dashboard for air quality + humidity tracking
-- [ ] Mermaid network topology diagram
+- [X] Mermaid network topology diagram
 - [ ] Export and sanitize config files
 
 ---
