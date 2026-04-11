@@ -1,6 +1,6 @@
 # HomeLab
 
-This repo documents my home lab. The hardware, the network, the services, and the stuff that broke along the way. It's primarily a place for me to dump info that I'm sure I would forget in a matter of days.
+This repo documents my home lab. The hardware, the network, the services, and the stuff that broke along the way. It's primarily a place for me to dump info that I'm sure I would forget in a matter of days. Everything lives on top of my desk, not a rack.
 
 ---
 
@@ -15,7 +15,6 @@ This repo documents my home lab. The hardware, the network, the services, and th
 | MikroTik Switch | Core switching | 10Gb uplinks |
 | Dell OptiPlex | Router / Firewall (OpnSense) | i5 6500, 8GB RAM |
 
-Everything lives in a townhome, not a rack. Currently most of it is just on my desk.
 ---
 
 ## Network
