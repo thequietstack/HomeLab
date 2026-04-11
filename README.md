@@ -38,11 +38,11 @@ Unbound on OPNsense with DNS-based ad blocking. No Pi-hole this time. It works w
 
 ### VPN
 
-ProtonVPN for outbound privacy on select devices. Worth noting: ProtonVPN's "Allow LAN connections" setting did not work for me. That is explained more further down.
+ProtonVPN for outbound privacy on select devices. Worth noting: ProtonVPN's "Allow LAN connections" setting didn't work for me. That is explained more further down.
 
 ---
 
-## Virtualization — Proxmox
+## Virtualization - Proxmox
 
 The Proxmox host runs the bulk of the services. GPU passthrough is configured for the Intel Arc Pro B50, which handles image generation and some ML workloads.
 
@@ -55,7 +55,7 @@ The Proxmox host runs the bulk of the services. GPU passthrough is configured fo
 
 ---
 
-## Storage — TrueNAS
+## Storage - TrueNAS
 
 Two 20TB Seagate Exos drives in a ZFS mirror.
 
@@ -74,49 +74,49 @@ I found that if ProtonVPN is active on a client, SMB mounts to TrueNAS will fail
 
 This is the part I've probably spend the most time with. Everything runs locally.
 
-### LLM Inference — Ollama + Open WebUI (RTX 3080 Ti)
+### LLM Inference - Ollama + Open WebUI (RTX 3080 Ti)
 
 Runs on the Windows desktop natively. Current model rotation.... well its not much of a rotation at the moment. Gemma 4 has blown all the previous models I have ran out of the water. Specifically at the moment I am using gemma-4-26B-A4B-it.i1-Q4_K_M.
 
 Ollama is straightforward to set up and Open WebUI gives you a clean chat interface on top of it. The 3080 Ti handles quantized models well and performance is more than adequate for single-user inference.
 
-### Image Generation — ComfyUI (Intel Arc Pro B50)
+### Image Generation - ComfyUI (Intel Arc Pro B50)
 
 Stable Diffusion via ComfyUI running on the Arc Pro B50 through IPEX-LLM in a Proxmox VM. This was not a smooth setup. Intel's software stack for Battlemage is... work in progress. Expect to fight with driver compatibility, IPEX-LLM version pinning, and opaque error messages.
 
 That said, once it's working, it works. The Arc B50 handles SDXL fine for my purposes.
 
-### Photo Management — Immich
+### Photo Management - Immich
 
 Self-hosted Google Photos replacement. Runs in a Proxmox VM with OpenVINO acceleration on the Arc B50 for face recognition and smart search.
 
-Same Battlemage caveat applies — OpenVINO support for Arc required some manual intervention to get running. The Immich docs assume you're on a more mainstream Intel GPU.
+Same Battlemage caveat applies, OpenVINO support for Arc required some manual intervention to get running. The Immich docs assume you're on a more mainstream Intel GPU.
 
-### Upscaling — Upscayl
+### Upscaling - Upscayl
 
 Desktop app with custom ESRGAN models. Primarily used for upscaling old or low-res photos. The built-in models are fine for general use, but custom-trained ESRGAN models produce noticeably better results on faces.
 
 ---
 
-## Home Automation — Home Assistant
+## Home Automation - Home Assistant
 
 Running on a Raspberry Pi 5 with a ZBT-2 dongle for Zigbee (ZHA integration).
 
 ### Devices
 
-- **IKEA Kajplats** — Zigbee bulbs, paired directly via ZHA. Reliable, cheap, good color temp range.
-- **Reolink Video Doorbell** — Wired, local-only. No cloud subscription. Streams to HA.
+- **IKEA Kajplats** - Zigbee bulbs, paired directly via ZHA. Reliable, cheap, good color temp range.
+- **Reolink Video Doorbell** - Wired, local-only. No cloud subscription. Streams to HA.
 
 ### Thread / Matter: A Postmortem
 
 I spent a non-trivial amount of time trying to get Thread-only IKEA devices (Timmerflotte) working through an OTBR setup with a second ZBT-2. It didn't work, and here's why:
 
-1. **OTBR mDNS routing to Docker veth** — The OpenThread Border Router add-on was sending mDNS multicast packets to Docker's internal bridge interface instead of the host network. Thread device discovery never worked because the packets couldn't route out.
-2. **ISP IPv6 not available** — My ISP (Fastel) doesn't provide WAN IPv6, which broke NAT64 and the SLAAC/router advertisements Thread depends on. The OTBR logs showed DUA registration failures and missing IPv6 routes as a result.
-3. **Missing OPNsense firewall rules** — Matter autodiscovery (ports 5540-5541) and mDNS (port 5353 for both IPv4 and IPv6 multicast) weren't permitted through OPNsense. ICMPv6 wasn't being passed either, which is required for neighbor/router advertisements.
-4. **Thread-only devices have no fallback** — The Kajplats bulbs could be power-cycled 12 times to force Zigbee pairing mode. The Timmerflotte sensor is Thread-only with no Zigbee fallback, so when Thread commissioning fails, you're stuck.
+1. **OTBR mDNS routing to Docker veth** - The OpenThread Border Router add-on was sending mDNS multicast packets to Docker's internal bridge interface instead of the host network. Thread device discovery never worked because the packets couldn't route out.
+2. **ISP IPv6 not available** - My ISP (Fastel) doesn't provide WAN IPv6, which broke NAT64 and the SLAAC/router advertisements Thread depends on. The OTBR logs showed DUA registration failures and missing IPv6 routes as a result.
+3. **Missing OPNsense firewall rules** - Matter autodiscovery (ports 5540-5541) and mDNS (port 5353 for both IPv4 and IPv6 multicast) weren't permitted through OPNsense. ICMPv6 wasn't being passed either, which is required for neighbor/router advertisements.
+4. **Thread-only devices have no fallback** - The Kajplats bulbs could be power-cycled 12 times to force Zigbee pairing mode. The Timmerflotte sensor is Thread-only with no Zigbee fallback, so when Thread commissioning fails, you're stuck.
 
-Even after putting my phone on the same IoT VLAN as HA and the border router — eliminating any cross-VLAN issues — commissioning still failed with "can't connect to thread network." The problems were in the IPv6 and mDNS stack, not VLAN segmentation itself.
+Even after eliminating any cross-VLAN issues by putting my phone on the same IoT VLAN as HA and the border router, commissioning still failed with "can't connect to thread network." The problems were in the IPv6 and mDNS stack, not VLAN segmentation itself.
 
 **Bottom line**: Thread/Matter is not ready if your ISP doesn't support IPv6 and you're running anything beyond a stock consumer router. I abandoned all Thread-only devices and switched everything to Zigbee via ZHA. It paired in seconds.
 
