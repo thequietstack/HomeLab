@@ -74,13 +74,13 @@ I found that if ProtonVPN is active on a client, SMB mounts to TrueNAS will fail
 
 ## AI / ML Stack
 
-This is the part I've probably spend the most time with. Everything runs locally. No API keys or usage limits.
+This is the part I've probably spend the most time with. Everything runs locally.
 
-### LLM Inference — KoboldCpp (RTX 3080 Ti)
+### LLM Inference — Ollama + Open WebUI (RTX 3080 Ti)
 
 Runs on the Windows desktop natively. Current model rotation.... well its not much of a rotation at the moment. Gemma 4 has blown all the previous models I have ran out of the water. Specifically at the moment I am using gemma-4-26B-A4B-it.i1-Q4_K_M.
 
-KoboldCpp is straightforward to set up and handles GGUF quantized models well on the 3080 Ti. Performance is more than adequate for single-user inference.
+Ollama is straightforward to set up and Open WebUI gives you a clean chat interface on top of it. The 3080 Ti handles quantized models well and performance is more than adequate for single-user inference.
 
 ### Image Generation — ComfyUI (Intel Arc Pro B50)
 
