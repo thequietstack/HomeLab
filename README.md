@@ -46,7 +46,7 @@ graph TD
     subgraph Servers ["Servers — 10.10.30.0/24"]
         Proxmox[Proxmox Host\nArc Pro B50]
         TrueNAS[TrueNAS\n2×20TB ZFS Mirror]
-        Proxmox --- UbuntuVM[ComfyUI\Immich]
+        Proxmox --- UbuntuVM[Ubuntu VM\ComfyUI\Immich]
         Proxmox --- UnifiCT[Unifi OS CT]
     end
 
@@ -78,7 +78,7 @@ graph TD
     classDef infra fill:#475569,stroke:#1e293b,color:#fff
 
     class Desktop,WifeDesktop,PersonalDevices trusted
-    class Proxmox,TrueNAS,ComfyUI,UnifiCT servers
+    class Proxmox,TrueNAS,UbuntuVM,UnifiCT servers
     class Pi5,IoTDevices iot
     class GuestDevices guest
     class OPNsense,MikroTik,UnifiAP,Internet infra
