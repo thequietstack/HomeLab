@@ -10,7 +10,7 @@ This repo documents my home lab. The hardware, the network, the services, and th
 |--------|------|-------|
 | Old Gaming PC 1 | Hypervisor (Proxmox) | Ryzen 9 5900x, Intel Arc Pro B50, 32GB RAM |
 | Desktop | Daily driver / AI inference | Ryzen 7 7800x3D, RTX 3080 Ti, 32GB RAM |
-| Old Gaming PC 2 | TrueNAS | i5 7500, 2×20TB Seagate Exos (ZFS mirror) 32GB RAM |
+| Old Gaming PC 2 | NAS (TrueNAS) | i5 7500, 2×20TB Seagate Exos (ZFS mirror) 32GB RAM |
 | Raspberry Pi 5 | Home Assistant | ZBT-2 Zigbee dongle (ZHA) |
 | MikroTik Switch | Core switching | 10Gb uplinks |
 | Dell OptiPlex | Router / Firewall (OpnSense) | i5 6500, 8GB RAM |
@@ -38,7 +38,7 @@ Unbound on OPNsense with DNS-based ad blocking. No Pi-hole this time. It works w
 
 ### VPN
 
-ProtonVPN for outbound privacy on select devices. Worth noting: ProtonVPN's kill switch and SMB don't play nice together. If you're mounting NAS shares from a machine running ProtonVPN, you'll need split tunneling or you'll lose access to local SMB.
+ProtonVPN for outbound privacy on select devices. Worth noting: ProtonVPN's "Allow LAN connections" did seem to work for me. That is explained more further down.
 
 ---
 
@@ -48,12 +48,10 @@ The Proxmox host runs the bulk of the services. GPU passthrough is configured fo
 
 ### VM / Container Inventory
 
-| VM/CT | OS | Purpose | GPU |
-|-------|-----|---------|-----|
-| Ubuntu VM | ComfyUI (Stable Diffusion IPEX-LLM), Immich (Photo management) | Arc Pro B50 (passthrough) |
-| Unifi OS Server CT | Manages my single Unifi AP | — | — |
-
-The RTX 3080 Ti stays on the Windows desktop for local text generation. It's faster and simpler to just run it natively on my desktop for now.
+| VM/CT | Purpose | GPU Passthrough? |
+|-------|-----|---------|
+| Ubuntu VM | ComfyUI (Stable Diffusion IPEX-LLM), Immich (Photo management) | Yes |
+| Unifi OS Server CT | Manages my single Unifi AP | No |
 
 ---
 
@@ -139,7 +137,7 @@ A running list of things that were harder than they should have been.
 
 ---
 
-## Repo Structure
+## Potential Repo Structure
 
 ```
 homelab/
