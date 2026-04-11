@@ -92,7 +92,7 @@ graph TD
 
 ### DNS & Ad Blocking
 
-Unbound on OPNsense with DNS-based ad blocking. No Pi-hole this time. It works well enough and keeps everything consolidated on the firewall.
+Unbound on OPNsense with DNS-based ad blocking. No Pi-hole this time. It works well enough and keeps everything consolidated on the firewall. I have automatic updates set up for the block lists.
 
 ### VPN
 
@@ -191,7 +191,6 @@ A running list of things that were harder than they should have been.
 | Immich OpenVINO not accelerating | Arc Battlemage not recognized by default OpenVINO build | Manual OpenVINO configuration for Battlemage |
 | Thread devices won't commission | ISP IPv6 + VLAN + mDNS multicast issues | Abandoned Thread, switched to Zigbee |
 | OTBR mDNS discovery failing | Multicast doesn't cross VLAN boundaries by default | Would need mDNS relay; not worth the complexity |
-| Unbound DNS not blocking ads | Missing blocklist configuration | Added blocklist sources to Unbound config |
 
 ---
 
