@@ -72,7 +72,7 @@ I found that if ProtonVPN is active on a client, SMB mounts to TrueNAS will fail
 
 ## AI / ML Stack
 
-This is the part I've probably spend the most time with. Everything runs locally.
+Everything runs locally! This is the part I've probably spend the most time with. Working with the Intel Battlemage GPU has been a bit of a struggle but I'm sure it's at least partially my fault.
 
 ### LLM Inference - Ollama + Open WebUI (RTX 3080 Ti)
 
