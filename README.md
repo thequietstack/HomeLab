@@ -46,7 +46,7 @@ graph TD
     subgraph Servers ["Servers — 10.10.30.0/24"]
         Proxmox[Proxmox Host\nArc Pro B50]
         TrueNAS[TrueNAS\n2×20TB ZFS Mirror]
-        Proxmox --- Ubuntu VM[ComfyUI\Immich]
+        Proxmox --- UbuntuVM[ComfyUI\Immich]
         Proxmox --- UnifiCT[Unifi OS CT]
     end
 
