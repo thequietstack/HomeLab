@@ -34,19 +34,19 @@ Inter-VLAN traffic is locked down by default. IoT devices can't talk to trusted 
 
 ```mermaid
 graph TD
-    Internet([Internet]) --> OPNsense[OPNsense\nDell OptiPlex\ni5 6500]
+    Internet([Internet]) --> OPNsense[OPNsense]
     OPNsense --> MikroTik[MikroTik Switch\n10Gb SFP+]
 
     subgraph Trusted ["Trusted — 10.10.20.0/24"]
-        Desktop[Desktop\nRyzen 7 7800x3D\nRTX 3080 Ti]
-        WifeDesktop[Wife's Desktop]
+        Desktop[Desktop RTX 3080 Ti]
+        WifeDesktop[2nd Desktop]
         PersonalDevices[Laptops / Phones\nvia Trusted SSID]
     end
 
     subgraph Servers ["Servers — 10.10.30.0/24"]
-        Proxmox[Proxmox Host\nRyzen 9 5900x\nArc Pro B50]
-        TrueNAS[TrueNAS\ni5 7500\n2×20TB ZFS Mirror]
-        Proxmox --- ComfyUI[ComfyUI VM\nIPEX-LLM + Immich]
+        Proxmox[Proxmox Host\nArc Pro B50]
+        TrueNAS[TrueNAS\n2×20TB ZFS Mirror]
+        Proxmox --- Ubuntu VM[ComfyUI\Immich]
         Proxmox --- UnifiCT[Unifi OS CT]
     end
 
