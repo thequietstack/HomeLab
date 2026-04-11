@@ -1,7 +1,5 @@
 # HomeLab
 
-Privacy-first, local-first, self-hosted infrastructure. No cloud dependencies where I can avoid them, no phoning home, no subscriptions for things I can run myself.
-
 This repo documents my home lab. The hardware, the network, the services, and the stuff that broke along the way. It's primarily a place for me to dump info that I'm sure I would forget in a matter of days.
 
 ---
